@@ -215,3 +215,4 @@ def register_operations(app,Store,visible_order,change_order,event,uid):
                 if action=='reject':item.active=False
                 event(s,item.order_id,('Admin xác nhận nhận tiền ' if action=='confirm' else 'Admin từ chối phiếu ')+r.code+(': '+note if note else ''))
         return jsonify(ok=True)
+

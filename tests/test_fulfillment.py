@@ -107,3 +107,4 @@ def test_rejected_remittance_can_be_resubmitted(people):
     assert call(a,'/api/remittances/'+r.json['id']+'/reject',dict(note='Chưa nhận tiền')).status_code==200
     available=c.get('/api/billing').json['eligible'];assert len(available)==1
     assert call(c,'/api/remittances',dict(orders=[dict(id=o['id'],version=available[0]['version'])])).status_code==201
+

@@ -192,3 +192,4 @@ def run_experiment(*, frame=None, target="is_fraud", rows=1000, budget=10, seeds
         "convergence": convergence_summary, "friedman_p_value": p_value,
         "sensitivity": sensitivity, "worst_trials": worst_trials, "pareto_front": pareto_front,
     }
+

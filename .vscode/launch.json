@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GiaoGọn: Chạy web đầy đủ (Flask + SQLite)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/launch.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": { "PORT": "5006" }
+    },
+    {
+      "name": "GiaoGọn: Demo mẫu tạm thời",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_preview.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": { "PORT": "5006" }
+    }
+  ]
+}
+

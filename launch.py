@@ -21,7 +21,7 @@ def main():
             print('Đang tạo môi trường Python cho GiaoGon...', flush=True)
             venv.create(ROOT / '.venv', with_pip=True)
         return subprocess.call([str(env_python), str(ROOT / 'launch.py')])
-    if any(importlib.util.find_spec(m) is None for m in ['flask', 'numpy', 'sqlalchemy', 'pyodbc', 'dotenv', 'PIL', 'sklearn', 'optuna', 'scipy', 'matplotlib']):
+    if any(importlib.util.find_spec(m) is None for m in ['flask', 'numpy', 'sqlalchemy', 'dotenv', 'PIL', 'sklearn', 'optuna', 'scipy', 'matplotlib']):
         print('Đang cài thư viện. Lần đầu cần kết nối Internet...', flush=True)
         subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-r', str(ROOT / 'requirements.txt')])
     url = 'http://127.0.0.1:5006/'
@@ -36,7 +36,8 @@ def main():
                 pass
             time.sleep(.5)
     threading.Thread(target=open_when_ready, daemon=True).start()
-    print('GiaoGon: ' + url + '\nGiữ cửa sổ này mở. Nhấn Ctrl+C để dừng.', flush=True)
+    # Keep console output compatible with Windows terminals using cp1252.
+    print('GiaoGon: ' + url + '\nKeep this window open. Press Ctrl+C to stop.', flush=True)
     return subprocess.call([sys.executable, str(ROOT / 'app.py')])
 
 
@@ -46,3 +47,4 @@ if __name__ == '__main__':
     except (OSError, subprocess.CalledProcessError) as exc:
         print('Không thể khởi động: ' + str(exc))
         sys.exit(1)
+

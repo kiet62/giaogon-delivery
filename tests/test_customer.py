@@ -78,3 +78,4 @@ def test_admin_can_create_and_lock_customer(app,people):
     customer_order(c)
     assert call(a,'/api/users/'+r.json['id'],dict(active=False),method='PATCH').status_code==200
     assert c.get('/api/state').status_code==401
+

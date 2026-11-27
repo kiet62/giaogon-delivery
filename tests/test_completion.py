@@ -93,3 +93,4 @@ def test_archive_pagination_does_not_hide_old_orders(app,people):
     assert a.get('/api/archive/orders?q=Archive%2030').json['total']==1
     assert a.get('/api/history?offset=100').json==[]
     assert a.get('/api/billing?offset=100').json['receipts']==[]
+

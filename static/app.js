@@ -23,3 +23,4 @@ $('source').onchange=()=>{$('source-hint').textContent=$('source').value==='road
 $('fit-map').onclick=fitMap;$('sample').onclick=safely(async()=>{if(state.orders.length&&!confirm('Thay kho và toàn bộ đơn hiện tại bằng 6 đơn mẫu? Lịch sử vẫn giữ.'))return;await api('/sample','POST');invalidate();await load(true);fitMap();message('Đã nạp 6 đơn mẫu minh họa. Bạn có thể tìm tuyến ngay.');});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=safely(async()=>{setTab(b.dataset.tab);if(b.dataset.tab==='history')await loadHistory();}));$('refresh-history').onclick=safely(loadHistory);$('history-list').onclick=safely(async e=>{if(!e.target.dataset.history)return;const r=await api('/history/'+e.target.dataset.history);setTab('planner');showPlan(r);message('Đang xem chuyến đã lưu; danh sách đơn bên trái là dữ liệu hiện tại.');});
 window.addEventListener('DOMContentLoaded',()=>initializePortal());
+

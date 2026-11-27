@@ -1,9 +1,6 @@
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from sqlalchemy import create_engine, String, Unicode, UnicodeText, Integer, Float, Boolean, ForeignKey, Index, text, inspect, BigInteger, LargeBinary
-from sqlalchemy.dialects.mssql import VARBINARY
-from sqlalchemy.engine import URL
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -78,7 +75,7 @@ class Proof(Base):
     actor_id: Mapped[str] = mapped_column(ForeignKey('users.id'))
     receiver_name: Mapped[str] = mapped_column(Unicode(150))
     note: Mapped[str] = mapped_column(Unicode(500))
-    image: Mapped[bytes] = mapped_column(LargeBinary().with_variant(VARBINARY(None), 'mssql'))
+    image: Mapped[bytes] = mapped_column(LargeBinary)
     created: Mapped[str] = mapped_column(String(40), default=now)
 
 
@@ -106,7 +103,7 @@ class RemittanceItem(Base):
     active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
-Index('uq_active_remittance_order',RemittanceItem.order_id,unique=True,mssql_where=text('active = 1'),sqlite_where=text('active = 1'))
+Index('uq_active_remittance_order',RemittanceItem.order_id,unique=True,sqlite_where=text('active = 1'))
 
 
 class Settlement(Base):
@@ -152,7 +149,7 @@ class PlanOrder(Base):
 
 
 Index('uq_order_active_plan', PlanOrder.order_id, unique=True,
-      mssql_where=text('active = 1'), sqlite_where=text('active = 1'))
+      sqlite_where=text('active = 1'))
 
 
 class Event(Base):
@@ -166,24 +163,18 @@ class Event(Base):
 
 def connect(test_url=None):
     if test_url:
-        engine = create_engine(test_url, connect_args={'check_same_thread': False} if test_url.startswith('sqlite') else {}, pool_pre_ping=True)
+        database_url = test_url
     else:
-        # No implicit SQLite fallback. All application data lives in SQL Server.
-        connection = os.environ.get('SQLSERVER_CONNECTION_STRING')
-        if not connection:
-            server = os.environ.get('SQLSERVER_SERVER', r'.\SQLEXPRESS')
-            database = os.environ.get('SQLSERVER_DATABASE', 'GiaoGonShipper')
-            driver = os.environ.get('SQLSERVER_DRIVER', 'ODBC Driver 17 for SQL Server')
-            connection = f'DRIVER={{{driver}}};SERVER={server};DATABASE={database};Trusted_Connection=yes;Encrypt=yes;TrustServerCertificate=yes;Connection Timeout=8;'
-        engine = create_engine(URL.create('mssql+pyodbc', query={'odbc_connect': connection}), pool_pre_ping=True)
+        db_path = Path(__file__).parent / 'instance' / 'giaogon.db'
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        database_url = f"sqlite:///{db_path.as_posix()}"
+    engine = create_engine(database_url, connect_args={'check_same_thread': False}, pool_pre_ping=True)
     # Additive migration for existing installations; never overwrite old orders.
     if inspect(engine).has_table('delivery_orders'):
         if 'created_by' not in {c['name'] for c in inspect(engine).get_columns('delivery_orders')}:
             with engine.begin() as c:
-                if engine.dialect.name == 'mssql':
-                    c.execute(text('ALTER TABLE delivery_orders ADD created_by VARCHAR(36) NULL REFERENCES users(id)'))
-                else:
-                    c.execute(text('ALTER TABLE delivery_orders ADD created_by VARCHAR(36) NULL REFERENCES users(id)'))
+                c.execute(text('ALTER TABLE delivery_orders ADD created_by VARCHAR(36) NULL REFERENCES users(id)'))
                 c.execute(text('CREATE INDEX ix_delivery_orders_created_by ON delivery_orders(created_by)'))
     Base.metadata.create_all(engine)
     return engine, sessionmaker(engine, expire_on_commit=False)
+

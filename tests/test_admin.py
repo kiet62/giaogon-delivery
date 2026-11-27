@@ -59,3 +59,4 @@ def test_report_date_range_and_validation(app,people):
     assert a.get('/api/admin/dashboard?from=2026-10-02').json['total']==0
     assert a.get('/api/admin/dashboard?from=2026-10-10&to=2026-10-01').status_code==400
     assert a.get('/api/admin/dashboard?from=not-a-date').status_code==400
+

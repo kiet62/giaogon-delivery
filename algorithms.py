@@ -113,3 +113,4 @@ def solve(matrix, depot, algorithm, cfg, seed, progress=None):
         raise ValueError('Thuật toán không hợp lệ.')
     return dict(algorithm=algorithm, seed=seed, route=[depot, *best, depot], distance=best_cost,
                 history=history, iterations=iterations, time_ms=(time.perf_counter()-start)*1000)
+

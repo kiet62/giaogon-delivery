@@ -34,3 +34,4 @@ def test_auth_pages_have_no_admin_name_field(app):
         html=r.data.decode()
         assert 'Họ tên Admin' not in html and 'setup-name' not in html
         assert 'Đăng ký' in html and 'Đăng nhập' in html
+

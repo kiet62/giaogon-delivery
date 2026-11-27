@@ -18,3 +18,4 @@ $('employees-list').addEventListener('click',safely(async e=>{if(!e.target.datas
 $('employee-edit-form').onsubmit=safely(async e=>{e.preventDefault();await api('/users/'+$('employee-edit-id').value,'PATCH',{name:$('employee-edit-name').value,phone:$('employee-edit-phone').value,vehicle:$('employee-edit-vehicle').value});$('employee-edit-dialog').close();await loadEmployees();await load();message('Đã cập nhật thông tin nhân viên.');});
 const previousInitializePortal=initializePortal;
 initializePortal=async function(){await previousInitializePortal();if(adminRole()&&!currentUser.must_change_password){try{setTab('admin-page');await loadAdminDashboard();}catch(e){message(e.message,true);}}};
+

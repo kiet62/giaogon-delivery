@@ -64,3 +64,4 @@ def test_unreachable_road_rejected(monkeypatch):
     monkeypatch.setattr('routing.road_request',lambda path:dict(distances=[[0,None],[None,0]],durations=[[0,None],[None,0]]))
     with pytest.raises(ValueError,match='đường bộ'):
         plan([DEFAULT_DEPOT,dict(name='A',lat=10.78,lon=106.71)],dict(source='road'))
+

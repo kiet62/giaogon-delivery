@@ -12,5 +12,4 @@ services:
         generateValue: true
       - key: COOKIE_SECURE
         value: "1"
-      - key: SQLSERVER_CONNECTION_STRING
-        sync: false
+

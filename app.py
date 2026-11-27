@@ -169,7 +169,7 @@ def create_app(test_url=None, testing=False):
             needs_setup = s.scalar(select(func.count()).select_from(User)) == 0
         return jsonify(user=g.user, csrf=csrf(), needs_setup=needs_setup,
                        permissions=dict(tabs=TABS[g.user['role']],operations=sorted(ROLES[g.user['role']])) if g.user else None,
-                       database='Microsoft SQL Server' if engine.dialect.name == 'mssql' else 'SQLite chỉ dùng kiểm thử')
+                       database='SQLite cục bộ')
 
     @app.post('/api/setup')
     @app.post('/api/register')
@@ -184,8 +184,6 @@ def create_app(test_url=None, testing=False):
             raise ValueError('Hai mật khẩu không khớp.')
         name = username if is_registration else str(d.get('name', '')).strip()[:150] or username
         with bootstrap_lock, Store.begin() as s:
-            if engine.dialect.name == 'mssql':
-                s.execute(text("DECLARE @r int; EXEC @r = sp_getapplock @Resource='GiaoGonBootstrap', @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=5000; IF @r < 0 THROW 50001, 'Bootstrap locked', 1;"))
             existing_count = s.scalar(select(func.count()).select_from(User))
             if existing_count and not is_registration:
                 raise Conflict('Đã có tài khoản Admin. Không thể tạo lại qua bước khởi tạo.')
@@ -725,3 +723,4 @@ def create_app(test_url=None, testing=False):
 
 if __name__=='__main__':
     create_app().run(host='127.0.0.1',port=int(os.environ.get('PORT','5006')),debug=False)
+

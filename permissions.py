@@ -36,3 +36,4 @@ def allowed(role, endpoint, method, args=None):
         actions = {'start','complete','cancel'} if role == 'admin' else {'start','complete'}
         return (args or {}).get('action') in actions
     return True
+

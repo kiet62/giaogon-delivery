@@ -1,25 +1,13 @@
 import io
-import os
 import pytest
-from sqlalchemy import delete, select
+from sqlalchemy import select
 from app import create_app
-from models import Base, User, Order, PlanOrder, Setting
+from models import User, Order, PlanOrder, Setting
 
 
 @pytest.fixture
-def app(tmp_path, monkeypatch):
-    actual = os.environ.get('SHIPPER_TEST_SQLSERVER')
-    if actual:
-        assert actual.startswith('GiaoGonShipper_QA_'), 'Never clear production data'
-        monkeypatch.setenv('SQLSERVER_DATABASE', actual)
-        application = create_app(testing=True)
-        with application.extensions['store'].begin() as s:
-            for table in reversed(Base.metadata.sorted_tables):
-                if table.name != 'settings':
-                    s.execute(delete(table))
-    else:
-        application = create_app('sqlite:///' + str(tmp_path/'qa.sqlite'), testing=True)
-    return application
+def app(tmp_path):
+    return create_app('sqlite:///' + str(tmp_path/'qa.sqlite'), testing=True)
 
 
 def csrf(c):
@@ -203,3 +191,4 @@ def test_no_advanced_settings(people):
     html=a.get('/').data.decode()
     for token in ['id="population"','id="iterations"','id="seeds"','class="advanced"']:
         assert token not in html
+

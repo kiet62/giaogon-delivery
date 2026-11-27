@@ -22,3 +22,4 @@ loadHistory=async function(){await completeHistory();moreButton('history-list','
 loadBilling=async function(){await completeBilling();receiptOffset=0;moreButton('remittance-list','older-receipts','Xem thêm phiếu cũ',async()=>{receiptOffset+=100;const r=await api('/billing?offset='+receiptOffset);const seen=new Set(billingData.receipts.map(x=>x.id));billingData.receipts.push(...r.receipts.filter(x=>!seen.has(x.id)));renderBilling();$('older-receipts').disabled=r.receipts.length<100;});$('older-receipts').disabled=false;};
 
 $('refresh-history').onclick=safely(()=>loadHistory());$('refresh-billing').onclick=safely(()=>loadBilling());
+

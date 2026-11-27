@@ -1,4 +1,4 @@
-"""Routing calculations shared by the SQL Server delivery portal."""
+"""Routing calculations shared by the GiaoGọn delivery portal."""
 import json
 import math
 import urllib.request
@@ -117,4 +117,5 @@ def plan(ps, cfg):
         geometry = road['routes'][0]['geometry']
     return dict(points=ps, config=dict(source=source, objective=objective, speed=speed, return_to_depot=roundtrip, population=population, iterations=iterations, seeds=seeds), results=results, winner=winner['algorithm'], selected_seed=winner['seed'], route=winner['route'], distance_km=winner['distance_km'], travel_minutes=winner['travel_minutes'], total_minutes=winner['total_minutes'], service_minutes=service, legs=legs, geometry=geometry, improvement=100*(baseline-winner['objective_cost'])/baseline if baseline else 0,
                 source_label='OSRM · đường bộ · hồ sơ ô tô' if source == 'road' else 'Haversine · đường thẳng · thời gian theo tốc độ giả định')
+
 

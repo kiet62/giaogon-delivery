@@ -54,3 +54,4 @@ def test_unknown_database_role_invalidates_session(app,people):
         s.get(User,ids[0]).role='unknown_role'
     assert staff[0].get('/api/state').status_code==401
     assert staff[0].get('/api/me').json['user'] is None
+

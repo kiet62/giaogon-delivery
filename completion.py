@@ -83,3 +83,4 @@ def register_completion(app,Store,visible_order,change_order,event,uid,order_jso
         with Store() as s:code=visible_order(s,ident).code
         image=qrcode.make(code);out=io.BytesIO();image.save(out,format='PNG');out.seek(0)
         return send_file(out,mimetype='image/png')
+

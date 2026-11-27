@@ -61,3 +61,4 @@ $('rf-download').onclick=()=>{
     const url=URL.createObjectURL(new Blob([rfCsv(rows)],{type:'text/csv;charset=utf-8'}));
     const link=document.createElement('a');link.href=url;link.download='rf-hpo-ket-qua.csv';link.click();URL.revokeObjectURL(url);
 };
+
